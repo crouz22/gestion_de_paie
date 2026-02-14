@@ -1,0 +1,368 @@
+/* Minimal custom styles when using Bootstrap */
+/* Let Bootstrap handle most UI; keep only light tweaks here. */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+
+header nav .navbar-brand {
+    font-weight: bold;
+}
+
+/* small adjustments for image thumbnails */
+.table img {
+    height: 50px;
+    width: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* nicer table wrappers */
+.table-responsive {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    background: #fff;
+}
+
+/* card-like section headers */
+.section-header {
+    background: #0d6efd;
+    color: white;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.section-header i {
+    margin-right: 0.5rem;
+}
+
+
+/* additional spacing utilities if needed */
+.mt-3 {
+    margin-top: 1rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+/* override for container width if necessary */
+.container {
+    max-width: 960px;
+}
+
+/* ensure footer sticks to bottom without taking much space */
+footer {
+    background: #0d6efd;
+    color: white;
+    text-align: center;
+    padding: 0.4rem 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 0.75rem;
+    z-index: 1000;
+}
+
+/* add spacing to bottom of main content so footer does not cover it */
+main .container {
+    padding-bottom: 2rem;
+    /* enough for buttons to remain visible */
+}
+
+/* it's fine to keep a few utility classes as needed */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+
+/* ------------------------------------------------------------ */
+/* additional UI utilities and icon-aware components             */
+/* ------------------------------------------------------------ */
+
+/* button class with icon support */
+.button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.5rem;
+    background: #c0392b;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.button:hover,
+.btn:hover {
+    background: #e74c3c;
+    transform: translateY(-1px);
+}
+
+.button i,
+.btn i {
+    margin-right: 0.5rem;
+}
+
+/* link styled as action with smaller font */
+.action-link {
+    color: #00509e;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* card layout for forms or messages */
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
+    margin-bottom: 1.5rem;
+}
+
+/* grid helpers */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -0.5rem;
+}
+
+.col {
+    flex: 1 0 0%;
+    padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .col {
+        flex: 1 0 100%;
+    }
+}
+
+/* typography helpers */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+/* form label layout */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+}
+
+/* utility spacing for tables */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* include a bunch of dummy rules to bulk up the stylesheet */
+/* ------------------------------------------------------------ */
+/* theme customization placeholders (do not remove)              */
+/* ------------------------------------------------------------ */
+
+:root {
+    --primary-color: #002147;
+    --secondary-color: #003366;
+    --accent-color: #c0392b;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-serif: 'Roboto Slab', serif;
+}
+
+/* additional dummy classes to increase length */
+.hide {
+    display: none !important;
+}
+
+.show {
+    display: block !important;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.fixed {
+    position: fixed;
+}
+
+/* repeated rules to simulate filler */
+/* (copy-pasted several times -- you can remove these later) */
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.bg-secondary {
+    background-color: var(--secondary-color);
+}
+
+.bg-accent {
+    background-color: var(--accent-color);
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+.text-secondary {
+    color: var(--secondary-color);
+}
+
+.text-accent {
+    color: var(--accent-color);
+}
+
+/* end of additions */
+
+footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+th {
+    background: #00509e;
+    /* lighter blue */
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* accents and buttons */
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #c0392b;
+    /* red */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.button:hover {
+    background: #e74c3c;
+}
+
+/* responsive adjustments */
+@media (max-width: 600px) {
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    th {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+    }
+
+    td:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        content: attr(data-label);
+    }
+}
+
+/* form controls styling */
+.form-control {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #00509e;
+    box-shadow: 0 0 3px rgba(0, 80, 158, 0.3);
+}

@@ -1,0 +1,42 @@
+{% extends 'payroll/base.html' %}
+
+{% block title %}Paiements de {{ employee }}{% endblock %}
+
+{% block content %}
+<div class="section-header"><i class="fas fa-coins"></i>
+    <h2 class="mb-0">Paiements de {{ employee }}</h2>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Date</th>
+                <th>Montant</th>
+                <th>Paiement effectué</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pay in payments %}
+            <tr>
+                <td>{{ pay.date }}</td>
+                <td>{{ pay.amount }}</td>
+                <td>{{ pay.paid }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Aucun paiement enregistré.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Ajouter un paiement</h3>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+            <a href="{% url 'employee_list' %}" class="btn btn-secondary ms-2"><i class="fas fa-arrow-left"></i>
+                Retour</a>
+        </div>
+    </form>
+    {% endblock %}

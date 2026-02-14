@@ -1,0 +1,13 @@
+{% extends 'payroll/base.html' %}
+
+{% block title %}Supprimer employé{% endblock %}
+
+{% block content %}
+<h2>Supprimer {{ employee }}</h2>
+<p>Voulez-vous vraiment supprimer cet employé ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger"><i class="fas fa-check-circle"></i> Oui, supprimer</button>
+    <a href="{% url 'employee_list' %}" class="btn btn-secondary ms-2"><i class="fas fa-times"></i> Annuler</a>
+</form>
+{% endblock %}

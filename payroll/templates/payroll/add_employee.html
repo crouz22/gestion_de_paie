@@ -1,0 +1,15 @@
+{% extends 'payroll/base.html' %}
+
+{% block title %}{% if editing %}Modifier{% else %}Ajouter{% endif %} un employé{% endblock %}
+
+{% block content %}
+<h2>{% if editing %}Modifier{% else %}Ajouter{% endif %} un employé</h2>
+<form method="post" enctype="multipart/form-data" class="row g-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="col-12">
+        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Enregistrer</button>
+        <a href="{% url 'employee_list' %}" class="btn btn-secondary ms-2"><i class="fas fa-times"></i> Annuler</a>
+    </div>
+</form>
+{% endblock %}
